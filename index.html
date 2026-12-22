@@ -63,4 +63,19 @@ setTimeout(()=>{if(document.getElementById('intro')){tl.kill();I.remove();done()
 </script><script>document.getElementById('sb').src=document.querySelector('.bfly').src</script><script>document.querySelectorAll('.wr2,.bd').forEach(i=>i.src=document.querySelector('.wl2').src)</script><script>
 document.querySelector('#contact a[href^="mailto:"]').insertAdjacentHTML('afterend',
   '<br><a href="https://wa.me/212645224162" target="_blank" rel="noopener" style="color:inherit">WhatsApp: +212 645 224162</a>');
+</script><script>
+(() => {
+  const form = document.getElementById('cf');
+  form.elements.e.insertAdjacentHTML('afterend',
+    '<input required type="tel" name="p" placeholder="Your phone number" aria-label="Phone number">');
+  form.onsubmit = ev => {
+    ev.preventDefault();
+    const f = form.elements;
+    const body = 'Name: ' + f.n.value + '\nEmail: ' + f.e.value +
+      '\nPhone: ' + f.p.value + '\n\n' + f.d.value;
+    location.href = 'mailto:visuora.design@gmail.com?subject=' +
+      encodeURIComponent('Project inquiry: ' + f.t.value) +
+      '&body=' + encodeURIComponent(body);
+  };
+})();
 </script></body></html>
